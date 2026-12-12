@@ -1,19 +1,17 @@
-# Render "Blueprint": creates the always-on service + a persistent disk for SQLite.
+
 services:
   - type: web
     name: star-cineplex-ticket-tracker
     runtime: docker
-    plan: starter          # a paid always-on plan is required for a persistent disk
+    plan: free
     healthCheckPath: /health
-    disk:
-      name: tracker-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: DB_PATH
-        value: /data/tracker.db
+        value: /tmp/tracker.db
       - key: MOVIE_TITLE
         value: "Avengers: Doomsday"
+      - key: MOVIE_URL
+        value: "https://starcineplex.com/movies/avengers-doomsday"
       - key: KNOWN_BRANCHES
         value: "Bashundhara City,SKS Tower,Shimanto Shambhar"
       - key: SMTP_HOST
@@ -21,7 +19,7 @@ services:
       - key: SMTP_PORT
         value: "587"
       - key: SMTP_USER
-        sync: false        # you type these in the Render dashboard (never in GitHub)
+        sync: false
       - key: SMTP_PASSWORD
         sync: false
       - key: EMAIL_FROM
